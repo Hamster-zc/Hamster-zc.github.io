@@ -1,14 +1,12 @@
 ---
 title: BD05 大数据、Hadoop 与 HDFS
-date: 2026-12-21
+date: 2026-12-20
 category: 学习
 summary: 从大数据的处理模式讲到 Hadoop 的组件和部署，再用实例说明 HDFS 的分块、副本、检查点及文件读写。
 tags: 大数据计算系统, Hadoop, HDFS, YARN, MapReduce, 分布式文件系统, 副本, 检查点
 ---
 
 # 大数据、Hadoop 与 HDFS
-
-教材第 1、2、3 章 · 学习强国第 1、2、3 讲
 
 ## 第 1 章　大数据概述
 
@@ -679,8 +677,3 @@ this is file1.txt
 this is file2.txt
 this is file3.txt
 ```
-
-
----
-
-上一篇　[BD04 可视化与读图](https://hamster-zc.github.io/#/post/2026-12-19-BD04%20%E5%8F%AF%E8%A7%86%E5%8C%96%E4%B8%8E%E8%AF%BB%E5%9B%BE)
