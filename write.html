@@ -16,12 +16,12 @@
     <main class="write-page">
       <span class="section-kicker">WRITE SOMETHING DOWN</span>
       <h1>写一篇新文章<span class="heading-dot">.</span></h1>
-      <p>填写信息后下载 Markdown 文件，再上传到 GitHub 仓库的 <code>posts/一级分类/二级分类</code> 文件夹。二级分类可省略，关键词标签可以填多个。</p>
+      <p>填写文章信息后下载 Markdown 文件。一级分类可填“学习笔记”“论文”或“随笔”。二级分类可省略，关键词标签可以填多个。</p>
       <form class="write-form" id="write-form">
         <div class="form-grid">
           <div class="field"><label for="title">文章标题</label><input id="title" required placeholder="例如：Transformer 阅读笔记"></div>
           <div class="field"><label for="date">发布日期</label><input id="date" type="date" required></div>
-          <div class="field"><label for="category">一级分类</label><input id="category" required value="学习" placeholder="例如：学习"></div>
+          <div class="field"><label for="category">一级分类</label><input id="category" required value="学习笔记" placeholder="例如：学习笔记"></div>
           <div class="field"><label for="subcategory">二级分类（可选）</label><input id="subcategory" placeholder="例如：NLP"></div>
           <div class="field full"><label for="tags">关键词标签（可选）</label><input id="tags" placeholder="用逗号分隔，例如：Transformer, 注意力机制"></div>
           <div class="field full"><label for="summary">摘要</label><input id="summary" required placeholder="用一句话介绍这篇文章"></div>
@@ -29,7 +29,7 @@
         </div>
         <div class="write-actions"><button class="primary-button" type="submit">下载 Markdown <span aria-hidden="true">↓</span></button><span class="download-note" id="download-note">文件名会根据标题自动生成</span></div>
       </form>
-      <div class="write-tip">发布步骤：下载文件 → 在 GitHub 仓库打开对应的 <strong>posts/一级分类/二级分类</strong> 文件夹 → <strong>Add file → Upload files</strong> → 提交。没有二级分类时只需进入一级分类文件夹。网站会自动更新。<br>本地上传则把文件放入对应的 <strong>C:\ZC\Blog\posts</strong> 分类子文件夹，运行 <strong>npm run build</strong>，再提交并推送。</div>
+      <div class="write-tip">学习笔记放在 <strong>posts/学习笔记/YYYY-MM/</strong>，论文放在 <strong>posts/论文/YYYY-MM/</strong>，随笔放在 <strong>posts/随笔/</strong>。年月按发布日期填写。<br>在 GitHub 对应文件夹中选择 <strong>Add file → Upload files</strong>，上传并提交。若在本地更新，放入相应目录后运行 <strong>npm run build</strong>，再提交并推送。</div>
     </main>
     <footer class="site-footer"><div><img class="footer-eye" src="assets/eye.svg" alt=""> 宇宙回声 <span class="footer-muted">/ 给好奇心留一份航行记录</span></div><p>静态博客 · Markdown 驱动</p></footer>
   </div>
@@ -52,7 +52,12 @@
       link.download = `${get('date')}-${slugify(get('title'))}.md`;
       link.click();
       setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-      document.querySelector('#download-note').textContent = `已开始下载，请上传到 posts/${category}/ 文件夹`;
+      const primary = get('category');
+      const month = get('date').slice(0, 7);
+      const folder = primary === '学习笔记' ? `学习笔记/${month}`
+        : primary === '论文' ? `论文/${month}`
+        : primary === '随笔' ? '随笔' : category;
+      document.querySelector('#download-note').textContent = `已开始下载，请上传到 posts/${folder}/ 文件夹`;
     });
   </script>
 </body>
