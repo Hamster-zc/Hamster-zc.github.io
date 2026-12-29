@@ -1,5 +1,5 @@
 ---
-title: TranCLR
+title: PaperReading01 TranCLR
 date: 2026-12-29
 category: 论文
 summary: 从慢走、快走和跑步的相对位置出发，解析 TranCLR 如何构造过渡锚点，并讨论动作检索能在多大程度上反映语义连续性。
